@@ -2,31 +2,31 @@
 # The pin (H-2) is the `silverpoint` version below; the engine arrives inside it.
 [workspace]
 name = "silverpoint-knime"
-channels = ["knime", "conda-forge"]
+channels = ["knime/label/LTS-5-12", "knime", "conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
 [dependencies]
-python = "3.11.*"
-knime-extension = "5.9.*"
-knime-python-base = "5.9.*"
+python = "3.13.*"
+knime-extension = "5.12.*"
+knime-python-base = "5.12.*"
 # KNIME's pins for 5.9 (pandas, pyarrow, …): the environment it shares with the Analytics Platform's own,
 # as knime-extension-bundling requires (KN-T-08).
-knime-python-versions = "5.9.*"
+knime-python-versions = "5.12.*"
 pandas = ">=2,<3"
 
 [pypi-dependencies]
 silverpoint = "==0.11.0.post1"
 
 [feature.build.dependencies]
-knime-extension-bundling = "5.9.*"
+knime-extension-bundling = "5.12.*"
 # The bundler's Tycho 4.0.7 fails under Maven 3.10 ("No implementation for MavenTargetLocationFactory").
 maven = "3.9.*"
-python = "3.11.*"
+python = "3.13.*"
 zstandard = "*"  # the bundler reads the .conda packages' licences with it
 
 [feature.build.tasks]
-build = { args = [{ "arg" = "dest", "default" = "./local-update-site" }], cmd = "python ./.pixi/envs/build/bin/build_python_extension.py --update-sites-version 5.9 --excluded-files .github .pytest_cache .ruff_cache .venv .idea CLAUDE.md specs scripts tests pyproject.toml uv.lock -- . {{ dest }}" }
-# --update-sites-version 5.9: the default, latest, resolves KNIME 5.11 bundles against this 5.9 extension.
+build = { args = [{ "arg" = "dest", "default" = "./local-update-site" }], cmd = "python ./.pixi/envs/build/bin/build_python_extension.py --update-sites-version 5.12 --excluded-files .github .pytest_cache .ruff_cache .venv .idea CLAUDE.md specs scripts tests pyproject.toml uv.lock -- . {{ dest }}" }
+# --update-sites-version 5.12: the default, latest, resolves KNIME 5.11 bundles against this 5.9 extension.
 # --excluded-files: development only; the plugin carries src/, icons/, demo/, the manifests and LICENSE.
 
 # KN-REQ-009, H-4: the tests and the conformance kit in the bundled environment itself (with Node.js for
